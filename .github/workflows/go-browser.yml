@@ -1,0 +1,26 @@
+name: Go Chromium integration
+on:
+  push:
+    branches: [feat/go-backlink-manager]
+    paths: ['.github/workflows/go-browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: false
+      - run: go mod tidy
+      - run: google-chrome --version
+      - run: go test -v ./...
+        env:
+          RUN_BROWSER_TEST: '1'
