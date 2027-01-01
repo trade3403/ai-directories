@@ -1,9 +1,9 @@
 package main
 import("context";"database/sql";"encoding/csv";"flag";"fmt";"io";"os";"time")
 func exportForms(db *sql.DB,w io.Writer)error{
- rows,e:=db.Query("SELECT source_url,forms,fields,policy,error,checked_at FROM form_evidence ORDER BY directory_id");if e!=nil{return e};defer rows.Close()
- c:=csv.NewWriter(w);if e=c.Write([]string{"source_url","forms","fields","policy","error","checked_at"});e!=nil{return e}
- for rows.Next(){var u,f,p,er,t string;var n int;if e=rows.Scan(&u,&n,&f,&p,&er,&t);e!=nil{return e};if e=c.Write([]string{u,fmt.Sprint(n),f,p,er,t});e!=nil{return e}}
+ rows,e:=db.Query("SELECT f.source_url,f.forms,f.fields,f.policy,f.error,f.checked_at,COALESCE(a.signal,'unknown') FROM form_evidence f LEFT JOIN form_auth a ON f.directory_id=a.directory_id ORDER BY f.directory_id");if e!=nil{return e};defer rows.Close()
+ c:=csv.NewWriter(w);if e=c.Write([]string{"source_url","forms","fields","policy","error","checked_at","auth_signal"});e!=nil{return e}
+ for rows.Next(){var u,f,p,er,t,auth string;var n int;if e=rows.Scan(&u,&n,&f,&p,&er,&t,&auth);e!=nil{return e};if e=c.Write([]string{u,fmt.Sprint(n),f,p,er,t,auth});e!=nil{return e}}
  c.Flush();if e=c.Error();e!=nil{return e};return rows.Err()
 }
 func runFormAudit(args []string)error{
