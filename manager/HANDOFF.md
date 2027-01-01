@@ -23,3 +23,5 @@ Verified browser pool: commit 76521ad5596aadd91bc3841116b6797d318fc487, run 5315
 Verified proxy foundation: commit 0c86cfff3915b4340bfb3abce63b6d80fdfd546a, run 53156131476, job 164606019590: 12 passed, 2 browser fixtures skipped. Next: HTTPS authority and DNS validation, mixed private/public rejection; CONNECT remains disabled. Full browser integration CI requested for next commit. HTTPS destination checks alone cannot enforce read-only encrypted traffic.
 
 Verified startup regression: commit 4cfbc8688b12dbb0e685acd192167437fc29386c, run 53160114377, job 164618537566, 15 passed, pool 9.65s. Next inert HTML inspection strips active elements and attributes and adds restrictive CSP. This is static form inspection, not live JS rendering or verified network isolation. External navigation remains disabled.
+
+Verified inert HTML milestone: commit e0115ab33982a97718273b08037a0b575c958688, run 53162748529, job 164626788537, 17 passed. Next form audit queue persistence with injected HTTP and inspector fixture; production CLI wiring and live audit pending. Static evidence only; no login or submission.
