@@ -25,3 +25,5 @@ Verified proxy foundation: commit 0c86cfff3915b4340bfb3abce63b6d80fdfd546a, run 
 Verified startup regression: commit 4cfbc8688b12dbb0e685acd192167437fc29386c, run 53160114377, job 164618537566, 15 passed, pool 9.65s. Next inert HTML inspection strips active elements and attributes and adds restrictive CSP. This is static form inspection, not live JS rendering or verified network isolation. External navigation remains disabled.
 
 Verified inert HTML milestone: commit e0115ab33982a97718273b08037a0b575c958688, run 53162748529, job 164626788537, 17 passed. Next form audit queue persistence with injected HTTP and inspector fixture; production CLI wiring and live audit pending. Static evidence only; no login or submission.
+
+Verified form persistence: commit 23469af4c7bd921da633ac1377738051397b1473, run 53165303007, job 164634861022: 15 passed, 3 browser fixtures skipped. Next live static form audit CLI, maximum 75 candidates, single Chromium tab, CSV evidence. No live JS or submission; eligibility remains unconfirmed.
