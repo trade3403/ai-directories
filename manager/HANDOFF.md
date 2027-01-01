@@ -11,3 +11,5 @@ Verified live audit: commit 4a511341d0a2539899fb65e63b3c62093d849aaf, run 531435
 Verified discovery milestone: commit 61d2576f6f6f7d41c99a501691eacc73fe5ac0f4, run 53145771899, job 164573497616, nine tests passed. Next: secondary policy page integration and provenance, pending CI. Re-run live audit after smoke success.
 
 Verified multi-page milestone: commit 4651fcc226463244506ae55fc6a5bb84615f8636, run 53147984542, job 164580490541, ten tests passed. Next live audit v2 adds HTTP status breakdown and compares policy coverage to v1. Actual coverage pending.
+
+Verified live v2: commit bb27e14b594d978361450b5ba58b5d914ae5605b, run 53150235354, job 164587553268, artifact 18406466483. 794 scanned in 114s, 416 HTTP 200, 151 HTTP 403, 143 request failures, 52 HTTP 404, 13 HTTP 429. Policy: free_candidate_review 7, free_signal_review 68, waiver_only_review 3, blocked_signal 1, unknown 715. Ten tests passed. Next bounded browser review queue prioritizes HTTP 200 candidates; do not bypass access restrictions. Browser execution remains pending.
