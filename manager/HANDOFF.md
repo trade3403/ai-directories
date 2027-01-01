@@ -57,3 +57,5 @@ Verified A05 backlink parsing: commit c2065d4fb86cf93bbc9e8204c4613bf209ee546d, 
 Verified A05 observation persistence: commit 81c76646e8996a0f32df9d4ea3c37ee6fcd349c7, run 53202578648, job 164752886492, 26 passed, 3 skipped. Next atomic latest/history persistence and bounded per-site sequential recheck. Scheduling, retention, fair pagination and live validation pending.
 
 Verified A05 batch/history: commit 679215e48f51be977a13591a9d99ddc264d043a9, run 53205061118, job 164760718320, 26 passed, 3 skipped. Next explicit backlink CLI and live public example.com to IANA link observation. No external discovery provider yet; import provenance, fair pagination and automatic scheduling remain pending.
+
+Verified A05 live observation baseline: commit 81400044870e276ac80af2b7e141ec135f4f3a66, run 53207652053, job 164768975827, 26 passed, 3 skipped, one imported candidate, not_observed_static=1. No positive live backlink confirmed. A05 discovery/provenance remains pending. A06 starts persistent read-only task queue, idempotency keys and atomic claim; no worker, completion, lease recovery or scheduling yet.
