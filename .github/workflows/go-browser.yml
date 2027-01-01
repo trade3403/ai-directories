@@ -1,4 +1,4 @@
-name: Go Chromium network guard integration
+name: Go Chromium network guard startup regression
 on:
   push:
     branches: [feat/go-backlink-manager]
@@ -28,6 +28,6 @@ jobs:
           fi
           unshare -Ur true
           google-chrome --headless --disable-gpu --dump-dom about:blank
-      - run: go test -v ./...
+      - run: go test -count=1 -v ./...
         env:
           RUN_BROWSER_TEST: '1'
