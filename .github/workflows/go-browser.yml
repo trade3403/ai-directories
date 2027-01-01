@@ -1,4 +1,4 @@
-name: Go Chromium pool integration
+name: Go Chromium network guard integration
 on:
   push:
     branches: [feat/go-backlink-manager]
