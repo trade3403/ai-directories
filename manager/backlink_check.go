@@ -10,7 +10,11 @@ func checkBacklinkWithClient(ctx context.Context,db *sql.DB,id int64,c *http.Cli
  v:=observeBacklink(ctx,c,source,target)
  raw,e:=json.Marshal(v.Links);if e!=nil{return v,e}
  _,e=db.ExecContext(ctx,"CREATE TABLE IF NOT EXISTS backlink_checks(backlink_id INTEGER PRIMARY KEY REFERENCES backlinks(id),state TEXT NOT NULL,http_status INTEGER NOT NULL,final_url TEXT NOT NULL,evidence TEXT NOT NULL,error TEXT NOT NULL,checked_at TEXT NOT NULL)");if e!=nil{return v,e}
- _,e=db.ExecContext(ctx,"INSERT INTO backlink_checks VALUES(?,?,?,?,?,?,?) ON CONFLICT(backlink_id) DO UPDATE SET state=excluded.state,http_status=excluded.http_status,final_url=excluded.final_url,evidence=excluded.evidence,error=excluded.error,checked_at=excluded.checked_at",id,v.State,v.Status,v.FinalURL,string(raw),v.Error,time.Now().UTC().Format(time.RFC3339Nano));return v,e
+ tx,e:=db.BeginTx(ctx,nil);if e!=nil{return v,e};defer tx.Rollback()
+ _,e=tx.ExecContext(ctx,"CREATE TABLE IF NOT EXISTS backlink_check_history(id INTEGER PRIMARY KEY,backlink_id INTEGER NOT NULL REFERENCES backlinks(id),state TEXT NOT NULL,http_status INTEGER NOT NULL,final_url TEXT NOT NULL,evidence TEXT NOT NULL,error TEXT NOT NULL,checked_at TEXT NOT NULL)");if e!=nil{return v,e}
+ now:=time.Now().UTC().Format(time.RFC3339Nano)
+ _,e=tx.ExecContext(ctx,"INSERT INTO backlink_checks VALUES(?,?,?,?,?,?,?) ON CONFLICT(backlink_id) DO UPDATE SET state=excluded.state,http_status=excluded.http_status,final_url=excluded.final_url,evidence=excluded.evidence,error=excluded.error,checked_at=excluded.checked_at",id,v.State,v.Status,v.FinalURL,string(raw),v.Error,now);if e!=nil{return v,e}
+ _,e=tx.ExecContext(ctx,"INSERT INTO backlink_check_history(backlink_id,state,http_status,final_url,evidence,error,checked_at) VALUES(?,?,?,?,?,?,?)",id,v.State,v.Status,v.FinalURL,string(raw),v.Error,now);if e!=nil{return v,e};return v,tx.Commit()
 }
 func observeBacklink(ctx context.Context,c *http.Client,source,target string)BacklinkCheck{
  v:=BacklinkCheck{State:"unavailable",FinalURL:source}
