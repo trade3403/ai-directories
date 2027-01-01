@@ -30,6 +30,6 @@ func scanURL(ctx context.Context,c *http.Client,raw string)(ScanResult,error){
  req.Header.Set("User-Agent","BacklinkManager/0.1")
  resp,e:=c.Do(req);if e!=nil{return out,e};defer resp.Body.Close()
  out.Status=resp.StatusCode
- if out.Status>=200&&out.Status<300&&strings.Contains(resp.Header.Get("Content-Type"),"text/html"){out.Policy=classifyPolicy(visibleText(io.LimitReader(resp.Body,2<<20)))}else{out.Policy.State="unknown"}
+ if out.Status>=200&&out.Status<300&&strings.Contains(resp.Header.Get("Content-Type"),"text/html"){body,e:=io.ReadAll(io.LimitReader(resp.Body,2<<20));if e!=nil{return out,e};out.Policy=classifyPolicy(visibleText(strings.NewReader(string(body))));for i:=range out.Policy.Evidence{out.Policy.Evidence[i]=resp.Request.URL.String()+" | "+out.Policy.Evidence[i]}; if out.Policy.State!="blocked_signal"{for _,p:=range discoverPages(resp.Request.URL.String(),strings.NewReader(string(body)),2){extra,e:=scanPolicyPage(ctx,c,p.URL);if e==nil{out.Policy=mergePolicy(out.Policy,extra)}}}}else{out.Policy.State="unknown"}
  return out,nil
 }
