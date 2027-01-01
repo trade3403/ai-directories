@@ -41,3 +41,5 @@ Verified A04 metadata extraction: commit 1d19fcc18c700d1b35471380818ce952f06c7e2
 Verified A04 collection persistence: commit c5d3d89db464f8c2d87708ae4d8521b86a560ce4, run 53181386678, job 164685692460, 19 passed, 3 browser fixtures skipped. Next bounded sequential batch collection, attempt evidence and cancellation. Retry currently applies to all collection errors; transient-only classification and CLI/live validation pending.
 
 Verified A04 batch collection: commit 7b76f558e649ef03f08d889ededc6d3b50495a30, run 53184043007, job 164694068492, 20 passed, 3 browser fixtures skipped. Next H1, descriptive paragraph and conservative keyword-based category signals; unknown and ambiguous retained. Live collection CLI and transient-only retry pending.
+
+Verified A04 content extraction: commit 41c9f4a2797a5f619e1e2ba6c695d71bc9754be8, run 53186743172, job 164702630043, 21 passed, 3 browser fixtures skipped. Next explicit sites CLI defaults to one attempt, bounds 100 sites and 3 attempts, collects existing inventory in ID order. Transient-only retries and live acceptance still pending.
