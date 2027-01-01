@@ -1,0 +1,41 @@
+package main
+
+import (
+ "database/sql"
+ "encoding/json"
+ "log"
+ "net/http"
+ "os"
+ "time"
+ _ "modernc.org/sqlite"
+)
+
+func openDB(path string) (*sql.DB,error) {
+ db,err:=sql.Open("sqlite",path)
+ if err!=nil{return nil,err}
+ db.SetMaxOpenConns(1)
+ for _,q:=range []string{
+ "PRAGMA journal_mode=WAL",
+ "PRAGMA busy_timeout=5000",
+ "PRAGMA foreign_keys=ON",
+ "CREATE TABLE IF NOT EXISTS sites(id INTEGER PRIMARY KEY, domain TEXT NOT NULL UNIQUE)",
+ "CREATE TABLE IF NOT EXISTS directories(id INTEGER PRIMARY KEY, url TEXT NOT NULL UNIQUE, policy TEXT NOT NULL DEFAULT 'unknown')",
+ "CREATE TABLE IF NOT EXISTS backlinks(id INTEGER PRIMARY KEY, site_id INTEGER NOT NULL REFERENCES sites(id), source_url TEXT NOT NULL, target_url TEXT NOT NULL, UNIQUE(site_id,source_url,target_url))",
+ } {if _,err=db.Exec(q);err!=nil{db.Close();return nil,err}}
+ return db,nil
+}
+func handler(db *sql.DB) http.Handler {
+ mux:=http.NewServeMux()
+ mux.HandleFunc("GET /healthz",func(w http.ResponseWriter,r *http.Request){
+ if err:=db.PingContext(r.Context());err!=nil{http.Error(w,"database unavailable",503);return}
+ w.Header().Set("Content-Type","application/json")
+ json.NewEncoder(w).Encode(map[string]string{"status":"ok"})
+ })
+ return mux
+}
+func main(){
+ path:=os.Getenv("BACKLINK_DB");if path==""{path="backlink.db"}
+ db,err:=openDB(path);if err!=nil{log.Fatal(err)};defer db.Close()
+ srv:=&http.Server{Addr:"127.0.0.1:8080",Handler:handler(db),ReadHeaderTimeout:5*time.Second}
+ log.Fatal(srv.ListenAndServe())
+}
