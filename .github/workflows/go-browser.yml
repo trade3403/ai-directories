@@ -20,7 +20,14 @@ jobs:
           go-version: '1.23'
           cache: false
       - run: go mod tidy
-      - run: google-chrome --version
+      - name: Prepare Chromium sandbox on ephemeral runner
+        run: |
+          google-chrome --version
+          if sysctl -n kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          unshare -Ur true
+          google-chrome --headless --disable-gpu --dump-dom about:blank
       - run: go test -v ./...
         env:
           RUN_BROWSER_TEST: '1'
