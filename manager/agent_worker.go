@@ -21,7 +21,7 @@ func runAgentOnce(ctx context.Context,db *sql.DB,execute AgentExecutor)(AgentTas
  state,msg:="succeeded","";if err!=nil{state="failed";msg=err.Error()}
  finish,stop:=context.WithTimeout(context.WithoutCancel(ctx),5*time.Second);defer stop()
  tx,e:=db.BeginTx(finish,nil);if e!=nil{return t,e};defer tx.Rollback()
- res,e:=tx.ExecContext(finish,"UPDATE agent_tasks SET state=? WHERE id=? AND state='running'",state,t.ID);if e!=nil{return t,e};n,e:=res.RowsAffected();if e!=nil{return t,e};if n!=1{return t,fmt.Errorf("task no longer running")}
+ res,e:=tx.ExecContext(finish,"UPDATE agent_tasks SET state=? WHERE id=? AND state='running' AND claimed_at=?",state,t.ID,t.ClaimedAt);if e!=nil{return t,e};n,e:=res.RowsAffected();if e!=nil{return t,e};if n!=1{return t,fmt.Errorf("task no longer running")}
  _,e=tx.ExecContext(finish,"INSERT INTO agent_task_results VALUES(?,?,?,?)",t.ID,string(raw),msg,time.Now().Unix());if e!=nil{return t,e}
  if e=tx.Commit();e!=nil{return t,e};t.State=state;return t,nil
 }
