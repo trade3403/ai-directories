@@ -1,0 +1,20 @@
+package main
+import("context";"fmt";"net/url";"time";"github.com/chromedp/chromedp")
+type BrowserPool struct{ctx context.Context;cancel context.CancelFunc;slots chan struct{}}
+func newBrowserPool(parent context.Context,maxTabs int)(*BrowserPool,error){
+ if maxTabs<1||maxTabs>3{return nil,fmt.Errorf("max tabs must be 1..3")}
+ ctx,cancel:=chromedp.NewContext(parent)
+ if e:=chromedp.Run(ctx);e!=nil{cancel();return nil,e}
+ return &BrowserPool{ctx:ctx,cancel:cancel,slots:make(chan struct{},maxTabs)},nil
+}
+func(p *BrowserPool) Close(){p.cancel()}
+// InspectFixture accepts trusted offline fixtures only; external navigation is not exposed.
+func(p *BrowserPool) InspectFixture(ctx context.Context,fixture string)(BrowserInspection,error){
+ select{case p.slots<-struct{}{}:case <-ctx.Done():return BrowserInspection{},ctx.Err();case <-p.ctx.Done():return BrowserInspection{},p.ctx.Err()}
+ defer func(){<-p.slots}()
+ tab,closeTab:=chromedp.NewContext(p.ctx);defer closeTab()
+ tab,timeout:=context.WithTimeout(tab,20*time.Second);defer timeout()
+ stop:=context.AfterFunc(ctx,timeout);defer stop()
+ if e:=chromedp.Run(tab,chromedp.Navigate("data:text/html,"+url.PathEscape(fixture)));e!=nil{return BrowserInspection{},e}
+ return inspectLoadedDOM(tab)
+}
