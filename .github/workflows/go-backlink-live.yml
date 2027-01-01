@@ -1,0 +1,26 @@
+name: Go A05 public backlink observation
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/go-backlink-manager]
+    paths: ['.github/workflows/go-backlink-live.yml']
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - run: go mod tidy
+      - run: go test -v ./...
+      - name: Observe public candidate
+        run: |
+          printf '%s\n' '[{"source_url":"https://example.com/","target_url":"https://iana.org/domains/example"}]' > public-links.json
+          go run . backlinks -db public-links.db -domain iana.org -input public-links.json -limit 1 | tee observation.jsonl
+          test "$(wc -l < observation.jsonl)" -eq 2
+          grep -Eq '"(observed_static|not_observed_static|unavailable|unsupported|truncated)":1' observation.jsonl
