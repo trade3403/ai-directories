@@ -39,3 +39,5 @@ Verified A04 inventory: commit db0752b55f9998ca8eed2e8077b623ca9437716d, run 531
 Verified A04 metadata extraction: commit 1d19fcc18c700d1b35471380818ce952f06c7e2a, run 53178642041, job 164677030716, 18 passed, 3 browser fixtures skipped. Next HTTPS collection via existing public-IP guarded scanClient, per-site JSON profile upsert and refresh isolation test using injected transport. Live collection and CLI wiring pending.
 
 Verified A04 collection persistence: commit c5d3d89db464f8c2d87708ae4d8521b86a560ce4, run 53181386678, job 164685692460, 19 passed, 3 browser fixtures skipped. Next bounded sequential batch collection, attempt evidence and cancellation. Retry currently applies to all collection errors; transient-only classification and CLI/live validation pending.
+
+Verified A04 batch collection: commit 7b76f558e649ef03f08d889ededc6d3b50495a30, run 53184043007, job 164694068492, 20 passed, 3 browser fixtures skipped. Next H1, descriptive paragraph and conservative keyword-based category signals; unknown and ambiguous retained. Live collection CLI and transient-only retry pending.
