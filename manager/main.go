@@ -34,6 +34,7 @@ func handler(db *sql.DB) http.Handler {
  return mux
 }
 func main(){
+ if len(os.Args)>1 && os.Args[1]=="audit" {if err:=runAudit(os.Args[2:]);err!=nil{log.Fatal(err)};return}
  path:=os.Getenv("BACKLINK_DB");if path==""{path="backlink.db"}
  db,err:=openDB(path);if err!=nil{log.Fatal(err)};defer db.Close()
  srv:=&http.Server{Addr:"127.0.0.1:8080",Handler:handler(db),ReadHeaderTimeout:5*time.Second}
