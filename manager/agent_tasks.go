@@ -1,6 +1,6 @@
 package main
 import("context";"database/sql";"fmt";"strings";"time")
-type AgentTask struct{ID,SiteID int64;Kind,Key,State string}
+type AgentTask struct{ID,SiteID,ClaimedAt int64;Kind,Key,State string}
 func initAgentTasks(ctx context.Context,db *sql.DB)error{
  _,e:=db.ExecContext(ctx,"CREATE TABLE IF NOT EXISTS agent_tasks(id INTEGER PRIMARY KEY,site_id INTEGER NOT NULL REFERENCES sites(id),kind TEXT NOT NULL,task_key TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'queued',created_at INTEGER NOT NULL,claimed_at INTEGER,UNIQUE(site_id,kind,task_key),CHECK(state IN ('queued','running','succeeded','failed')))");return e
 }
@@ -14,5 +14,5 @@ func enqueueAgentTask(ctx context.Context,db *sql.DB,siteID int64,kind,key strin
 func claimAgentTask(ctx context.Context,db *sql.DB)(AgentTask,error){
  var t AgentTask
  if e:=initAgentTasks(ctx,db);e!=nil{return t,e}
- e:=db.QueryRowContext(ctx,"UPDATE agent_tasks SET state='running',claimed_at=? WHERE id=(SELECT id FROM agent_tasks WHERE state='queued' ORDER BY id LIMIT 1) AND state='queued' RETURNING id,site_id,kind,task_key,state",time.Now().Unix()).Scan(&t.ID,&t.SiteID,&t.Kind,&t.Key,&t.State);return t,e
+ e:=db.QueryRowContext(ctx,"UPDATE agent_tasks SET state='running',claimed_at=? WHERE id=(SELECT id FROM agent_tasks WHERE state='queued' ORDER BY id LIMIT 1) AND state='queued' RETURNING id,site_id,kind,task_key,state,claimed_at",time.Now().UnixNano()).Scan(&t.ID,&t.SiteID,&t.Kind,&t.Key,&t.State,&t.ClaimedAt);return t,e
 }
