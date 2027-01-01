@@ -16,6 +16,7 @@ func runAudit(args []string)error{
  n,e:=batchScan(ctx,db,*workers,func(ctx context.Context,u string)(ScanResult,error){return scanURL(ctx,client,u)});if e!=nil{return e}
  out,e:=os.Create(*output);if e!=nil{return e};e=exportAudit(db,out);ce:=out.Close();if e!=nil{return e};if ce!=nil{return ce}
  fmt.Printf("SCANNED %d\n",n)
+ statusRows,e:=db.Query("SELECT http_status,count(*) FROM scan_evidence GROUP BY http_status ORDER BY http_status");if e!=nil{return e};for statusRows.Next(){var status,count int;if e=statusRows.Scan(&status,&count);e!=nil{statusRows.Close();return e};fmt.Printf("HTTP_STATUS %d %d\n",status,count)};e=statusRows.Err();statusRows.Close();if e!=nil{return e}
  rows,e:=db.Query("SELECT policy,count(*) FROM scan_evidence GROUP BY policy ORDER BY policy");if e!=nil{return e};defer rows.Close()
  for rows.Next(){var p string;var n int;if e=rows.Scan(&p,&n);e!=nil{return e};fmt.Printf("POLICY %s %d\n",p,n)}
  return rows.Err()
