@@ -3,9 +3,13 @@ import("context";"fmt";"net/url";"time";"github.com/chromedp/chromedp")
 type BrowserPool struct{ctx context.Context;cancel context.CancelFunc;slots chan struct{}}
 func newBrowserPool(parent context.Context,maxTabs int)(*BrowserPool,error){
  if maxTabs<1||maxTabs>3{return nil,fmt.Errorf("max tabs must be 1..3")}
- ctx,cancel:=chromedp.NewContext(parent)
- if e:=chromedp.Run(ctx);e!=nil{cancel();return nil,e}
- return &BrowserPool{ctx:ctx,cancel:cancel,slots:make(chan struct{},maxTabs)},nil
+ opts:=append([]chromedp.ExecAllocatorOption{},chromedp.DefaultExecAllocatorOptions[:]...)
+ opts=append(opts,chromedp.WSURLReadTimeout(60*time.Second))
+ alloc,closeAlloc:=chromedp.NewExecAllocator(parent,opts...)
+ ctx,cancel:=chromedp.NewContext(alloc)
+ closeAll:=func(){cancel();closeAlloc()}
+ if e:=chromedp.Run(ctx);e!=nil{closeAll();return nil,e}
+ return &BrowserPool{ctx:ctx,cancel:closeAll,slots:make(chan struct{},maxTabs)},nil
 }
 func(p *BrowserPool) Close(){p.cancel()}
 // InspectFixture accepts trusted offline fixtures only; external navigation is not exposed.
