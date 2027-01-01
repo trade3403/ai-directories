@@ -1,0 +1,30 @@
+name: Go live inventory audit
+on:
+  push:
+    branches: [feat/go-backlink-manager]
+    paths: ['.github/workflows/go-live-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: false
+      - run: go mod tidy
+      - run: go test -v ./...
+      - run: go run . audit -input ../directories.json -db audit.db -output audit.csv -workers 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: go-public-audit
+          path: manager/audit.csv
