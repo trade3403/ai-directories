@@ -1,0 +1,64 @@
+name: Read-only upstream evaluation
+on:
+  push:
+    paths: ['.github/workflows/read-only-evaluation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - name: Inventory and syntax check
+        run: |
+          python -m py_compile analyze_directories.py cleanup_and_categorize.py browser_verify.py discover_forms.py submit_directories.py
+          python - <<'PY'
+          import json,collections
+          d=json.load(open('directories.json'))
+          print('DATABASE_TOTAL',len(d))
+          for k in ['site_status','auth_type','pricing_type']:
+              print(k,dict(collections.Counter(str(x.get(k,'unknown')) for x in d)))
+          assert isinstance(d,list) and d
+          PY
+      - name: Run upstream HTTP analysis
+        run: python analyze_directories.py --workers 8
+      - name: Run upstream cleanup
+        run: python cleanup_and_categorize.py
+      - name: Run upstream browser verification
+        run: python browser_verify.py
+      - name: Prepare read-only form discovery sample
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('directories.json'))
+          p=[{'directory_name':x['name'],'submission_url':x['submission_url'],'status':'pending'} for x in d if x.get('site_status')=='active' and x.get('submission_url','').startswith('https://')][:30]
+          json.dump(p,open('submission_plan.json','w'))
+          print('FORM_SAMPLE',len(p))
+          PY
+          python discover_forms.py
+      - name: Export evidence
+        run: |
+          python - <<'PY'
+          import json,csv,collections
+          d=json.load(open('directories.json'))
+          keys=['name','url','submission_url','site_status','auth_type','captcha_type','pricing_type']
+          with open('directory-inventory.csv','w',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore');w.writeheader();w.writerows(d)
+          print('FINAL_TOTAL',len(d))
+          for k in keys[3:]: print(k,dict(collections.Counter(str(x.get(k,'unknown')) for x in d)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upstream-read-only-report
+          path: |
+            directories.json
+            directory-inventory.csv
+            browser_check_list.json
+            submission_plan.json
