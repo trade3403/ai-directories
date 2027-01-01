@@ -1,4 +1,4 @@
-name: Go Chromium static form live audit
+name: Go Chromium resource and auth regression
 on:
   push:
     branches: [feat/go-backlink-manager]
@@ -28,11 +28,11 @@ jobs:
           fi
           unshare -Ur true
           google-chrome --headless --disable-gpu --dump-dom about:blank
-      - run: go test -count=1 -v ./...
+      - run: /usr/bin/time -v go test -count=1 -v ./...
         env:
           RUN_BROWSER_TEST: '1'
       - run: go run . audit -input ../directories.json -db audit.db -output audit.csv -workers 8
-      - run: go run . forms -db audit.db -output forms.csv -limit 75
+      - run: /usr/bin/time -v go run . forms -db audit.db -output forms.csv -limit 75
       - uses: actions/upload-artifact@v4
         if: always()
         with:
