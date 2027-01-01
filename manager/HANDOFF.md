@@ -37,3 +37,5 @@ Verified auth persistence: commit bf90fc3696de07fa24c65952c2deecb4788f7f8d, run 
 Verified A04 inventory: commit db0752b55f9998ca8eed2e8077b623ca9437716d, run 53175999214, job 164668629375, 17 passed, 3 browser fixtures skipped. Next metadata extraction (title, description, keywords, site name, language, icon URL). Icon URL is evidence only, not verified logo or downloaded asset. Network collection and profile persistence pending.
 
 Verified A04 metadata extraction: commit 1d19fcc18c700d1b35471380818ce952f06c7e2a, run 53178642041, job 164677030716, 18 passed, 3 browser fixtures skipped. Next HTTPS collection via existing public-IP guarded scanClient, per-site JSON profile upsert and refresh isolation test using injected transport. Live collection and CLI wiring pending.
+
+Verified A04 collection persistence: commit c5d3d89db464f8c2d87708ae4d8521b86a560ce4, run 53181386678, job 164685692460, 19 passed, 3 browser fixtures skipped. Next bounded sequential batch collection, attempt evidence and cancellation. Retry currently applies to all collection errors; transient-only classification and CLI/live validation pending.
