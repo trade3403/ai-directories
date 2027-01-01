@@ -35,3 +35,5 @@ Verified auth/resource regression: commit 32ca9f63267b345b1cd99ed7c006e815bc936f
 Verified auth persistence: commit bf90fc3696de07fa24c65952c2deecb4788f7f8d, run 53173341419, job 164660261278, 16 passed, 3 browser fixtures skipped. A03 static inspection baseline accepted; dynamic network browsing remains deferred. A04 begins normalized multi-domain inventory and idempotent registration. DNS/public IP verification required at fetch time; no public API exposed yet.
 
 Verified A04 inventory: commit db0752b55f9998ca8eed2e8077b623ca9437716d, run 53175999214, job 164668629375, 17 passed, 3 browser fixtures skipped. Next metadata extraction (title, description, keywords, site name, language, icon URL). Icon URL is evidence only, not verified logo or downloaded asset. Network collection and profile persistence pending.
+
+Verified A04 metadata extraction: commit 1d19fcc18c700d1b35471380818ce952f06c7e2a, run 53178642041, job 164677030716, 18 passed, 3 browser fixtures skipped. Next HTTPS collection via existing public-IP guarded scanClient, per-site JSON profile upsert and refresh isolation test using injected transport. Live collection and CLI wiring pending.
