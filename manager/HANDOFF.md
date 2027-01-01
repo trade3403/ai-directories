@@ -9,3 +9,5 @@ Verified batch milestone: commit 5d056433398f23b4379e0ecaf8ceda9349ad2b05, run 5
 Verified live audit: commit 4a511341d0a2539899fb65e63b3c62093d849aaf, run 53143553918, job 164566527134, artifact 18403377455. 794 scanned in about 94s, free_candidate_review 1, free_signal_review 52, waiver_only_review 1, unknown 740. No confirmed eligibility. Next: bounded same-origin pricing/submission page discovery, integrate into scanner and persist page-level evidence, then repeat live audit. No AI calls or submissions.
 
 Verified discovery milestone: commit 61d2576f6f6f7d41c99a501691eacc73fe5ac0f4, run 53145771899, job 164573497616, nine tests passed. Next: secondary policy page integration and provenance, pending CI. Re-run live audit after smoke success.
+
+Verified multi-page milestone: commit 4651fcc226463244506ae55fc6a5bb84615f8636, run 53147984542, job 164580490541, ten tests passed. Next live audit v2 adds HTTP status breakdown and compares policy coverage to v1. Actual coverage pending.
