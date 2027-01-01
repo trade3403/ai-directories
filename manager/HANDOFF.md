@@ -53,3 +53,5 @@ Verified A05 competitor gap: commit 4c98d422d061464ebfb15983dbadec480797040c, ru
 Verified A05 candidate ranking: commit e362536c170cf40595bb847256be6d57787524db, run 53197306075, job 164736166059, 24 passed, 3 skipped. Next static exact-target backlink inspection, anchor and rel evidence. No live verification or missing-link determination yet; truncated HTML, base URL handling and malformed anchors require follow-up before absence claims.
 
 Verified A05 backlink parsing: commit c2065d4fb86cf93bbc9e8204c4613bf209ee546d, run 53199922558, job 164744478858, 25 passed, 3 skipped. Next guarded HTTP observation and latest evidence persistence, distinguish observed_static, not_observed_static, unavailable, unsupported, truncated. Fixture tests only; base URL semantics and live validation pending. No absence or indexing claims.
+
+Verified A05 observation persistence: commit 81c76646e8996a0f32df9d4ea3c37ee6fcd349c7, run 53202578648, job 164752886492, 26 passed, 3 skipped. Next atomic latest/history persistence and bounded per-site sequential recheck. Scheduling, retention, fair pagination and live validation pending.
