@@ -55,3 +55,5 @@ Verified A05 candidate ranking: commit e362536c170cf40595bb847256be6d57787524db,
 Verified A05 backlink parsing: commit c2065d4fb86cf93bbc9e8204c4613bf209ee546d, run 53199922558, job 164744478858, 25 passed, 3 skipped. Next guarded HTTP observation and latest evidence persistence, distinguish observed_static, not_observed_static, unavailable, unsupported, truncated. Fixture tests only; base URL semantics and live validation pending. No absence or indexing claims.
 
 Verified A05 observation persistence: commit 81c76646e8996a0f32df9d4ea3c37ee6fcd349c7, run 53202578648, job 164752886492, 26 passed, 3 skipped. Next atomic latest/history persistence and bounded per-site sequential recheck. Scheduling, retention, fair pagination and live validation pending.
+
+Verified A05 batch/history: commit 679215e48f51be977a13591a9d99ddc264d043a9, run 53205061118, job 164760718320, 26 passed, 3 skipped. Next explicit backlink CLI and live public example.com to IANA link observation. No external discovery provider yet; import provenance, fair pagination and automatic scheduling remain pending.
