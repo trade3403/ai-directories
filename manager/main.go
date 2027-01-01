@@ -34,6 +34,7 @@ func handler(db *sql.DB) http.Handler {
  return mux
 }
 func main(){
+ if len(os.Args)>1 && os.Args[1]=="backlinks" {if err:=runBacklinks(os.Args[2:]);err!=nil{log.Fatal(err)};return}
  if len(os.Args)>1 && os.Args[1]=="sites" {if err:=runSites(os.Args[2:]);err!=nil{log.Fatal(err)};return}
  if len(os.Args)>1 && os.Args[1]=="forms" {if err:=runFormAudit(os.Args[2:]);err!=nil{log.Fatal(err)};return}
  if len(os.Args)>1 && os.Args[1]=="audit" {if err:=runAudit(os.Args[2:]);err!=nil{log.Fatal(err)};return}
