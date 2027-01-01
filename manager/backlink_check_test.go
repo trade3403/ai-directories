@@ -1,5 +1,5 @@
 package main
-import("context";"testing";"path/filepath";"net/http";"io";"strings")
+import("context";"database/sql";"testing";"path/filepath";"net/http";"io";"strings")
 func TestBacklinkCheck(t *testing.T){
  ctx:=context.Background();db,e:=openDB(filepath.Join(t.TempDir(),"links.db"));if e!=nil{t.Fatal(e)};defer db.Close()
  s,e:=registerSite(ctx,db,"example.com");if e!=nil{t.Fatal(e)}
@@ -12,4 +12,6 @@ func TestBacklinkCheck(t *testing.T){
  var state string;if e=db.QueryRow("SELECT state FROM backlink_checks WHERE backlink_id=?",id).Scan(&state);e!=nil||state!=want{t.Fatalf("%s %v",state,e)}
  if want=="observed_static"{body="<p>none</p>"}else{status=403}
  }
+ var n int;if e=db.QueryRow("SELECT count(*) FROM backlink_check_history WHERE backlink_id=?",id).Scan(&n);e!=nil||n!=3{t.Fatalf("%d %v",n,e)}
+ r,e:=recheckBacklinks(ctx,db,s.ID,1,func(ctx context.Context,db *sql.DB,id int64)(BacklinkCheck,error){return checkBacklinkWithClient(ctx,db,id,c)});if e!=nil||r["unavailable"]!=1{t.Fatalf("%+v %v",r,e)}
 }
