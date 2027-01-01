@@ -61,3 +61,5 @@ Verified A05 batch/history: commit 679215e48f51be977a13591a9d99ddc264d043a9, run
 Verified A05 live observation baseline: commit 81400044870e276ac80af2b7e141ec135f4f3a66, run 53207652053, job 164768975827, 26 passed, 3 skipped, one imported candidate, not_observed_static=1. No positive live backlink confirmed. A05 discovery/provenance remains pending. A06 starts persistent read-only task queue, idempotency keys and atomic claim; no worker, completion, lease recovery or scheduling yet.
 
 Verified A06 queue: commit 04e6379102a7f17ae09f34706abcd3e845969d91, run 53210135836, job 164776845301, 27 passed, 3 skipped. Next single-task worker, cooperative 10-minute timeout, transactional terminal state/result, read-only dispatch. Lease fencing, crash recovery, retries, continuous worker and budget pending.
+
+Verified A06 worker: commit 39e4af6ad1ab4062ef47e3a21f500ea6ec191472, run 53212655866, job 164784886982, 28 passed, 3 skipped. Next claim timestamp fencing and abandoned-task failure marking after 15 minutes; no automatic replay. Recovery result evidence, periodic invocation, retry policy and side-effect fencing pending.
