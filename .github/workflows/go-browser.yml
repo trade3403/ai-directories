@@ -1,4 +1,4 @@
-name: Go Chromium network guard startup regression
+name: Go Chromium inert HTML integration
 on:
   push:
     branches: [feat/go-backlink-manager]
