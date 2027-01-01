@@ -21,3 +21,5 @@ Verified Chromium milestone: commit 68005061c181112ad92e7c387d1bd178ee867bc1, ru
 Verified browser pool: commit 76521ad5596aadd91bc3841116b6797d318fc487, run 53154955508, job 164602375117, 13 tests passed; pool fixture 15.47s. Next: fail-closed HTTP egress proxy foundation, private destination and method rejection tests. HTTPS CONNECT and Chromium wiring remain disabled pending isolation validation. No live browser navigation yet.
 
 Verified proxy foundation: commit 0c86cfff3915b4340bfb3abce63b6d80fdfd546a, run 53156131476, job 164606019590: 12 passed, 2 browser fixtures skipped. Next: HTTPS authority and DNS validation, mixed private/public rejection; CONNECT remains disabled. Full browser integration CI requested for next commit. HTTPS destination checks alone cannot enforce read-only encrypted traffic.
+
+Verified startup regression: commit 4cfbc8688b12dbb0e685acd192167437fc29386c, run 53160114377, job 164618537566, 15 passed, pool 9.65s. Next inert HTML inspection strips active elements and attributes and adds restrictive CSP. This is static form inspection, not live JS rendering or verified network isolation. External navigation remains disabled.
