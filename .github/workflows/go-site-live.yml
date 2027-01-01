@@ -1,0 +1,21 @@
+name: Go A04 public site collection
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/go-backlink-manager]
+    paths: ['.github/workflows/go-site-live.yml']
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - run: go mod tidy
+      - run: go test -v ./...
+      - run: go run . sites -db live-sites.db -domains example.com,example.org -limit 2 -attempts 1
