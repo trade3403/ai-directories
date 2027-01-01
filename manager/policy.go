@@ -16,7 +16,9 @@ func classifyPolicy(visibleText string) PolicyEvidence {
  result:=PolicyEvidence{State:"unknown"}
  blocked,free,waiver:=false,false,false
  for _,r:=range policyRules{
- for _,m:=range r.pattern.FindAllString(text,20){
+ scanText:=text
+ if r.state=="blocked" { scanText=policyRules[2].pattern.ReplaceAllString(scanText," | ") }
+ for _,m:=range r.pattern.FindAllString(scanText,20){
  result.Evidence=append(result.Evidence,m)
  switch r.state{case "blocked":blocked=true;case "free_signal":free=true;case "waiver_signal":waiver=true}
  }}
