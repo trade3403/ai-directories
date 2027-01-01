@@ -17,3 +17,5 @@ Verified live v2: commit bb27e14b594d978361450b5ba58b5d914ae5605b, run 531502353
 Verified browser queue: commit 3b14b653f1957bd3db5e5f70e87b6cfb3e5353ce, run 53151065537, job 164590121550, eleven tests passed. A03 starts with offline Chromium DOM fixture; public navigation disabled pending egress controls. No form submissions.
 
 Verified Chromium milestone: commit 68005061c181112ad92e7c387d1bd178ee867bc1, run 53152547576, job 164594782291. Twelve tests passed; actual Chrome 159 fixture test 8.48s. Ephemeral runner user namespace configuration fixed; no --no-sandbox. Next: single browser reuse, bounded tabs, fixture concurrency tests. Public navigation remains disabled pending network controls.
+
+Verified browser pool: commit 76521ad5596aadd91bc3841116b6797d318fc487, run 53154955508, job 164602375117, 13 tests passed; pool fixture 15.47s. Next: fail-closed HTTP egress proxy foundation, private destination and method rejection tests. HTTPS CONNECT and Chromium wiring remain disabled pending isolation validation. No live browser navigation yet.
