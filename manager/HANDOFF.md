@@ -75,3 +75,5 @@ Verified A06 daily schedule: commit e8ba386d74db0be904408fbbea07263fd459235e, ru
 Verified service: commit cb533fc5777325f1cc6584402b4437aba9840984, run 53224770611, job 164823635959, 33 passed, 3 skipped. Next scoped atomic claims propagated through service, pool and worker. Unscoped internal calls remain for compatibility; recovery still global. Automatic retry and budget pending.
 
 Verified scoped claims: commit 1b75ea63e5906f0910f8b82935824b3efd6c03af, run 53227193588, job 164831503782, 34 passed, 3 skipped. Next scoped recovery and automatic retry tick for exact deadline-exceeded terminal errors only, max 100 candidates per tick. Broader transient classification and budget pending.
+
+Verified A06 retry tick: commit 5f17b85e2b6a20fc10a4d59aae63c0b9c6ffb083, run 53229467960, job 164838864372, 35 passed, 3 skipped. Next atomic UTC daily token reservations and actual settlement, global/site limits supplied by trusted caller, zero disables. No AI provider calls, persistent limit configuration or reservation recovery yet.
