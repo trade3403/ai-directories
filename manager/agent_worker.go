@@ -4,7 +4,7 @@ type AgentExecutor func(context.Context,*sql.DB,AgentTask)(any,error)
 func executeAgentTask(ctx context.Context,db *sql.DB,t AgentTask)(any,error){
  switch t.Kind{
  case "collect_site":return collectSite(ctx,db,t.SiteID)
- case "check_backlinks":return recheckBacklinks(ctx,db,t.SiteID,20,checkBacklink)
+ case "check_backlinks":return agentCheckBacklinks(ctx,db,t.SiteID,time.Now(),verifyPublicationCandidate,checkBacklink)
  case "rank_candidates":return siteCandidates(ctx,db,t.SiteID,100)
  case "match_platforms":return persistProfileMatches(ctx,db,t.SiteID,100)
  default:return nil,fmt.Errorf("unsupported task")
