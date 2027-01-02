@@ -3,6 +3,11 @@ import("context";"fmt";"net/url";"time";"github.com/chromedp/chromedp")
 type BrowserPool struct{ctx context.Context;cancel context.CancelFunc;slots chan struct{}}
 func newBrowserPool(parent context.Context,maxTabs int)(*BrowserPool,error){
  if maxTabs<1||maxTabs>3{return nil,fmt.Errorf("max tabs must be 1..3")}
+ var last error
+ for attempt:=0;attempt<2;attempt++{if e:=parent.Err();e!=nil{return nil,e};p,e:=startBrowserPool(parent,maxTabs);if e==nil{return p,nil};last=e;if attempt==0{select{case <-parent.Done():return nil,parent.Err();case <-time.After(time.Second):}}};return nil,fmt.Errorf("browser startup failed after two attempts: %w",last)
+}
+func startBrowserPool(parent context.Context,maxTabs int)(*BrowserPool,error){
+ if maxTabs<1||maxTabs>3{return nil,fmt.Errorf("max tabs must be 1..3")}
  opts:=append([]chromedp.ExecAllocatorOption{},chromedp.DefaultExecAllocatorOptions[:]...)
  opts=append(opts,chromedp.WSURLReadTimeout(60*time.Second))
  alloc,closeAlloc:=chromedp.NewExecAllocator(parent,opts...)
