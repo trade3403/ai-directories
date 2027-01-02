@@ -16,6 +16,14 @@ func TestSubmissionAuthorization(t *testing.T){
  if e=authorizeSubmissionPlan(ctx,db,p.ID,"fixture-admin",now,time.Hour);e!=nil{t.Fatal(e)}
  if e=checkSubmissionAuthorization(ctx,db,p.ID,now);e!=nil{t.Fatal(e)}
  if e=checkSubmissionAuthorization(ctx,db,p.ID,now.Add(time.Hour));e==nil{t.Fatal("expired")}
+ if e=checkSubmissionEligibility(ctx,db,p.ID,now);e==nil{t.Fatal("free signal alone accepted")}
+ v:=SubmissionEligibility{Free:true,NoReciprocal:true,NoBadge:false,Evidence:"fixture review",Actor:"fixture-admin"}
+ if e=recordSubmissionEligibility(ctx,db,p.ID,v,now);e!=nil{t.Fatal(e)}
+ if e=checkSubmissionEligibility(ctx,db,p.ID,now);e==nil{t.Fatal("badge requirement accepted")}
+ v.NoBadge=true;if e=recordSubmissionEligibility(ctx,db,p.ID,v,now);e!=nil{t.Fatal(e)}
+ if e=checkSubmissionEligibility(ctx,db,p.ID,now);e!=nil{t.Fatal(e)}
+ if e=recordSubmissionEligibility(ctx,db,p.ID,v,now.Add(-25*time.Hour));e!=nil{t.Fatal(e)}
+ if e=checkSubmissionEligibility(ctx,db,p.ID,now);e==nil{t.Fatal("stale evidence accepted")}
  if e=revokeSubmissionAuthorization(ctx,db,p.ID);e!=nil{t.Fatal(e)}
  if e=checkSubmissionAuthorization(ctx,db,p.ID,now);e==nil{t.Fatal("revoked")}
 }
