@@ -77,3 +77,5 @@ Verified service: commit cb533fc5777325f1cc6584402b4437aba9840984, run 532247706
 Verified scoped claims: commit 1b75ea63e5906f0910f8b82935824b3efd6c03af, run 53227193588, job 164831503782, 34 passed, 3 skipped. Next scoped recovery and automatic retry tick for exact deadline-exceeded terminal errors only, max 100 candidates per tick. Broader transient classification and budget pending.
 
 Verified A06 retry tick: commit 5f17b85e2b6a20fc10a4d59aae63c0b9c6ffb083, run 53229467960, job 164838864372, 35 passed, 3 skipped. Next atomic UTC daily token reservations and actual settlement, global/site limits supplied by trusted caller, zero disables. No AI provider calls, persistent limit configuration or reservation recovery yet.
+
+Verified budget foundation: commit 0e695a0af95b7650419fb12858aa75b0328da1c6, run 53234961998, job 164856639003, 36 passed, 3 skipped. Next persisted default-deny limits and atomic configured reservations; integration fixture exercises scheduling, worker and zero-token ledger, database reopen and settlement. Real provider integration and administrative configuration UI remain pending.
