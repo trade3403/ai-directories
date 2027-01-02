@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/go-backlink-manager]
-    paths: ['.github/workflows/go-publication-live.yml']
+    paths: ['.github/workflows/go-publication-live.yml', 'manager/publication_live_test.go']
 permissions:
   contents: read
 jobs:
