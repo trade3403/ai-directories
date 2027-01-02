@@ -11,8 +11,9 @@ func enqueueAgentTask(ctx context.Context,db *sql.DB,siteID int64,kind,key strin
  _,e:=db.ExecContext(ctx,"INSERT INTO agent_tasks(site_id,kind,task_key,created_at) VALUES(?,?,?,?) ON CONFLICT(site_id,kind,task_key) DO NOTHING",siteID,kind,key,time.Now().Unix());if e!=nil{return 0,e}
  var id int64;e=db.QueryRowContext(ctx,"SELECT id FROM agent_tasks WHERE site_id=? AND kind=? AND task_key=?",siteID,kind,key).Scan(&id);return id,e
 }
-func claimAgentTask(ctx context.Context,db *sql.DB)(AgentTask,error){
+func claimAgentTask(ctx context.Context,db *sql.DB,sites ...int64)(AgentTask,error){
  var t AgentTask
  if e:=initAgentTasks(ctx,db);e!=nil{return t,e}
- e:=db.QueryRowContext(ctx,"UPDATE agent_tasks SET state='running',claimed_at=? WHERE id=(SELECT id FROM agent_tasks WHERE state='queued' ORDER BY id LIMIT 1) AND state='queued' RETURNING id,site_id,kind,task_key,state,claimed_at",time.Now().UnixNano()).Scan(&t.ID,&t.SiteID,&t.Kind,&t.Key,&t.State,&t.ClaimedAt);return t,e
+ filter:="";args:=[]any{time.Now().UnixNano()};if len(sites)>0{if len(sites)>100{return t,fmt.Errorf("too many sites")};filter=" AND site_id IN ("+strings.TrimSuffix(strings.Repeat("?,",len(sites)),",")+")";for _,id:=range sites{args=append(args,id)}}
+ e:=db.QueryRowContext(ctx,"UPDATE agent_tasks SET state='running',claimed_at=? WHERE id=(SELECT id FROM agent_tasks WHERE state='queued'"+filter+" ORDER BY id LIMIT 1) AND state='queued' RETURNING id,site_id,kind,task_key,state,claimed_at",args...).Scan(&t.ID,&t.SiteID,&t.Kind,&t.Key,&t.State,&t.ClaimedAt);return t,e
 }
