@@ -20,6 +20,7 @@ func collectPlatformCategoryWithClient(ctx context.Context,db *sql.DB,id int64,c
 func persistProfileMatches(ctx context.Context,db *sql.DB,siteID int64,limit int)([]PlatformMatch,error){
  var raw string;if e:=db.QueryRowContext(ctx,"SELECT profile_json FROM site_profiles WHERE site_id=?",siteID).Scan(&raw);e!=nil{return nil,e}
  var p SiteProfile;if e:=json.Unmarshal([]byte(raw),&p);e!=nil{return nil,e}
+ if _,e:=expireAutoCategories(ctx,db,time.Now());e!=nil{return nil,e}
  matches,e:=matchPlatforms(ctx,db,siteID,p.Category,limit);if e!=nil{return nil,e}
  b,e:=json.Marshal(matches);if e!=nil{return nil,e}
  _,e=db.ExecContext(ctx,"CREATE TABLE IF NOT EXISTS site_match_snapshots(site_id INTEGER PRIMARY KEY REFERENCES sites(id),profile_json TEXT NOT NULL,matches_json TEXT NOT NULL,checked_at TEXT NOT NULL)");if e!=nil{return nil,e}
