@@ -1,0 +1,23 @@
+name: Go A08 public read-only safety
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/go-backlink-manager]
+    paths: ['.github/workflows/go-submission-network.yml']
+permissions:
+  contents: read
+jobs:
+  read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: false
+      - run: go mod tidy
+      - run: RUN_SUBMISSION_NETWORK=1 go test -count=1 -v -run '^TestSubmission(NetworkGate|NetworkLive|Prepare)$' .
