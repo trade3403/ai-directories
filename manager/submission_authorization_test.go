@@ -22,6 +22,9 @@ func TestSubmissionAuthorization(t *testing.T){
  if e=checkSubmissionEligibility(ctx,db,p.ID,now);e==nil{t.Fatal("badge requirement accepted")}
  v.NoBadge=true;if e=recordSubmissionEligibility(ctx,db,p.ID,v,now);e!=nil{t.Fatal(e)}
  if e=checkSubmissionEligibility(ctx,db,p.ID,now);e!=nil{t.Fatal(e)}
+ if e=claimSubmission(ctx,db,p.ID,now,false);e==nil{t.Fatal("disabled claim accepted")}
+ if e=claimSubmission(ctx,db,p.ID,now,true);e!=nil{t.Fatal(e)}
+ if e=claimSubmission(ctx,db,p.ID,now,true);e==nil{t.Fatal("duplicate claim accepted")}
  if e=recordSubmissionEligibility(ctx,db,p.ID,v,now.Add(-25*time.Hour));e!=nil{t.Fatal(e)}
  if e=checkSubmissionEligibility(ctx,db,p.ID,now);e==nil{t.Fatal("stale evidence accepted")}
  if e=revokeSubmissionAuthorization(ctx,db,p.ID);e!=nil{t.Fatal(e)}
