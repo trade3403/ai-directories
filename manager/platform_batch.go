@@ -5,6 +5,8 @@ type PlatformCollector func(context.Context,*sql.DB,int64)error
 func reviewAutoCategory(ctx context.Context,db *sql.DB,id int64)(bool,error){
  var category,raw,policy string
  e:=db.QueryRowContext(ctx,"SELECT a.category,a.evidence,d.policy FROM platform_auto_categories a JOIN directories d ON d.id=a.directory_id WHERE a.directory_id=?",id).Scan(&category,&raw,&policy);if e!=nil{return false,e}
+ if e=initPlatformCategories(ctx,db);e!=nil{return false,e}
+ if _,e=db.ExecContext(ctx,"DELETE FROM platform_categories WHERE directory_id=? AND evidence LIKE 'auto-review: %'",id);e!=nil{return false,e}
  if policy!="free_candidate_review"&&policy!="free_signal_review"{return false,nil}
  if !validMatchCategory(category)||category=="general"{return false,nil}
  var p SiteProfile;if e=json.Unmarshal([]byte(raw),&p);e!=nil{return false,e}
