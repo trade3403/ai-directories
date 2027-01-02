@@ -2,8 +2,10 @@ package main
 import("context";"database/sql";"encoding/json";"net/http";"io";"fmt";"strings";"time")
 type formInspector func(context.Context,io.Reader)(BrowserInspection,error)
 func auditForms(ctx context.Context,db *sql.DB,limit int,client *http.Client,inspect formInspector)(int,error){
- q,e:=browserQueue(db,limit);if e!=nil{return 0,e}
- _,e=db.ExecContext(ctx,"CREATE TABLE IF NOT EXISTS form_evidence(directory_id INTEGER PRIMARY KEY REFERENCES directories(id), source_url TEXT NOT NULL, forms INTEGER NOT NULL, fields TEXT NOT NULL, policy TEXT NOT NULL, error TEXT NOT NULL, checked_at TEXT NOT NULL)");if e!=nil{return 0,e}
+ q,e:=browserQueue(db,limit);if e!=nil{return 0,e};return auditFormCandidates(ctx,db,q,client,inspect)
+}
+func auditFormCandidates(ctx context.Context,db *sql.DB,q []BrowserCandidate,client *http.Client,inspect formInspector)(int,error){
+ _,e:=db.ExecContext(ctx,"CREATE TABLE IF NOT EXISTS form_evidence(directory_id INTEGER PRIMARY KEY REFERENCES directories(id), source_url TEXT NOT NULL, forms INTEGER NOT NULL, fields TEXT NOT NULL, policy TEXT NOT NULL, error TEXT NOT NULL, checked_at TEXT NOT NULL)");if e!=nil{return 0,e}
  _,e=db.ExecContext(ctx,"CREATE TABLE IF NOT EXISTS form_auth(directory_id INTEGER PRIMARY KEY REFERENCES directories(id), signal TEXT NOT NULL)");if e!=nil{return 0,e}
  n:=0
  for _,c:=range q{
