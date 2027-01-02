@@ -23,7 +23,13 @@ func TestSubmissionAuthorization(t *testing.T){
  v.NoBadge=true;if e=recordSubmissionEligibility(ctx,db,p.ID,v,now);e!=nil{t.Fatal(e)}
  if e=checkSubmissionEligibility(ctx,db,p.ID,now);e!=nil{t.Fatal(e)}
  if e=claimSubmission(ctx,db,p.ID,now,false);e==nil{t.Fatal("disabled claim accepted")}
- if e=claimSubmission(ctx,db,p.ID,now,true);e!=nil{t.Fatal(e)}
+ results:=make(chan error,8)
+ for i:=0;i<8;i++{go func(){results<-claimSubmission(ctx,db,p.ID,now,true)}()}
+ winners:=0;for i:=0;i<8;i++{if <-results==nil{winners++}}
+ if winners!=1{t.Fatalf("claim winners=%d",winners)}
+ if e=recordSubmissionDryRun(ctx,db,p.ID,"dry_run_passed","fixture readback",now);e!=nil{t.Fatal(e)}
+ if e=recordSubmissionDryRun(ctx,db,p.ID,"dry_run_failed","overwrite",now);e==nil{t.Fatal("terminal outcome overwritten")}
+ if e=recordSubmissionDryRun(ctx,db,p.ID,"published","fixture",now);e==nil{t.Fatal("false publication accepted")}
  if e=claimSubmission(ctx,db,p.ID,now,true);e==nil{t.Fatal("duplicate claim accepted")}
  if e=recordSubmissionEligibility(ctx,db,p.ID,v,now.Add(-25*time.Hour));e!=nil{t.Fatal(e)}
  if e=checkSubmissionEligibility(ctx,db,p.ID,now);e==nil{t.Fatal("stale evidence accepted")}
