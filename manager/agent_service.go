@@ -5,7 +5,7 @@ func runAgentService(ctx context.Context,db *sql.DB,sites []int64,workers int,in
  if _,e:=agentScheduleTick(ctx,db,sites,time.Now());e!=nil{return e}
  work,cancel:=context.WithCancel(ctx);defer cancel()
  done:=make(chan error,1)
- go func(){done<-runAgentPool(work,db,workers,time.Second,execute)}()
+ go func(){done<-runAgentPool(work,db,workers,time.Second,execute,sites...)}()
  ticker:=time.NewTicker(interval);defer ticker.Stop()
  for{select{
  case e:=<-done:return e
