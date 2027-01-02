@@ -85,3 +85,5 @@ Verified A06 baseline integration: commit bb01b94f0d5cee9e79597d2022cd6720362980
 Verified A07 matching: commit 3171cc8843b1d64ab35287eaeb47ae39f7463140, run 53236853409, job 164862752426, 38 passed, 3 skipped. Next bounded platform profile collection with separate automatic category evidence, stored site profile matching and latest snapshot. Auto tags require review before matching; no batch scheduling or live public acceptance yet.
 
 Verified A07 platform collection: commit 04db7a3ec9faa48cfc27ceafad3bef600b100b14, run 53238645352, job 164868493204, 39 passed, 3 skipped. Next bounded batch rotation and automatic category approval only when title and description independently agree, free-signal policy required. Auto evidence does not confirm eligibility; stale auto approval revocation, scheduler and live acceptance pending.
+
+Verified A07 batch: commit e07f42ac91cab41e73f39d65df51b9cdeb5ae024, run 53238898932, job 164869302311, 40 passed, 3 skipped. Next seven-day auto category expiry, refresh revocation and explicit match_platforms task dispatch. Daily dependency-aware enqueue and public live CI remain pending; manual evidence preserved by prefix convention.
