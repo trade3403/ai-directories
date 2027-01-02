@@ -73,3 +73,5 @@ Verified A06 worker pool: commit 1937630dd596e0f85b9cf139d41231d02d5d1501, run 5
 Verified A06 daily schedule: commit e8ba386d74db0be904408fbbea07263fd459235e, run 53222975152, job 164817828286, 32 passed, 3 skipped. Next explicit opt-in agent CLI, minute scheduler tick and cooperative worker shutdown. Site selection restricts generated tasks, not existing queue claims; use isolated database until claim filtering is implemented. Automatic retries and budget pending. No service deployed.
 
 Verified service: commit cb533fc5777325f1cc6584402b4437aba9840984, run 53224770611, job 164823635959, 33 passed, 3 skipped. Next scoped atomic claims propagated through service, pool and worker. Unscoped internal calls remain for compatibility; recovery still global. Automatic retry and budget pending.
+
+Verified scoped claims: commit 1b75ea63e5906f0910f8b82935824b3efd6c03af, run 53227193588, job 164831503782, 34 passed, 3 skipped. Next scoped recovery and automatic retry tick for exact deadline-exceeded terminal errors only, max 100 candidates per tick. Broader transient classification and budget pending.
