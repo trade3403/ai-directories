@@ -1,5 +1,5 @@
 package main
-import("bufio";"database/sql";"io";"regexp";"strings";"fmt";"net/url")
+import("bufio";"database/sql";"io";"regexp";"strings";"fmt";"net/url";"encoding/json";"strconv")
 var mdRow=regexp.MustCompile(`^\|\s*([0-9]+)\s*\|`)
 var mdLink=regexp.MustCompile(`\(<(https?://[^>]+)>\)`)
 func importMarkdownDirectories(db *sql.DB,r io.Reader,source string)(importStats,error){
@@ -13,4 +13,16 @@ func importMarkdownDirectories(db *sql.DB,r io.Reader,source string)(importStats
  res,e:=tx.Exec("INSERT INTO directories(url,policy) VALUES(?,'unknown') ON CONFLICT(url) DO NOTHING",u);if e!=nil{return s,e};n,e:=res.RowsAffected();if e!=nil{return s,e};if n==1{s.Added++}else{s.Duplicate++}
  _,e=tx.Exec("INSERT OR IGNORE INTO directory_sources SELECT id,?,? FROM directories WHERE url=?",source,m[1],u);if e!=nil{return s,e}
  };if e=scanner.Err();e!=nil{return s,e};return s,tx.Commit()
+}
+
+func importPendingInventory(db *sql.DB,r io.Reader)(importStats,error){
+ var s importStats
+ var rows []struct{URL,Source string;Row int}
+ if e:=json.NewDecoder(io.LimitReader(r,8<<20)).Decode(&rows);e!=nil{return s,e}
+ tx,e:=db.Begin();if e!=nil{return s,e};defer tx.Rollback()
+ if _,e=tx.Exec("CREATE TABLE IF NOT EXISTS directory_sources(directory_id INTEGER NOT NULL REFERENCES directories(id),source TEXT NOT NULL,source_row TEXT NOT NULL,PRIMARY KEY(directory_id,source,source_row))");e!=nil{return s,e}
+ for _,v:=range rows{u,e:=normalizeURL(v.URL);if e!=nil||v.Source==""||v.Row<1{s.Invalid++;continue}
+ res,e:=tx.Exec("INSERT INTO directories(url,policy) VALUES(?,'unknown') ON CONFLICT(url) DO NOTHING",u);if e!=nil{return s,e};n,e:=res.RowsAffected();if e!=nil{return s,e};if n==1{s.Added++}else{s.Duplicate++}
+ if _,e=tx.Exec("INSERT OR IGNORE INTO directory_sources SELECT id,?,? FROM directories WHERE url=?",v.Source,strconv.Itoa(v.Row),u);e!=nil{return s,e}
+ };return s,tx.Commit()
 }
