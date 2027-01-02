@@ -6,6 +6,7 @@ func executeAgentTask(ctx context.Context,db *sql.DB,t AgentTask)(any,error){
  case "collect_site":return collectSite(ctx,db,t.SiteID)
  case "check_backlinks":return recheckBacklinks(ctx,db,t.SiteID,20,checkBacklink)
  case "rank_candidates":return siteCandidates(ctx,db,t.SiteID,100)
+ case "match_platforms":return persistProfileMatches(ctx,db,t.SiteID,100)
  default:return nil,fmt.Errorf("unsupported task")
  }
 }
