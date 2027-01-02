@@ -1,0 +1,21 @@
+{
+  "name": "backlink-manager-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --test src/report.test.js",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "antd": "5.24.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "vite": "6.4.1",
+    "@playwright/test": "1.51.1"
+  }
+}
