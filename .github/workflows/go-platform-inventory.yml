@@ -1,0 +1,30 @@
+name: Go A07 inventory category audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/go-backlink-manager]
+    paths: ['.github/workflows/go-platform-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: false
+      - run: go mod tidy
+      - run: go test -v ./...
+      - run: RUN_PLATFORM_INVENTORY=1 /usr/bin/time -v go test -timeout 22m -count=1 -v -run '^TestPlatformInventoryLive$' .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: platform-inventory
+          path: manager/platform-inventory.json
+          if-no-files-found: error
