@@ -63,3 +63,5 @@ Verified A05 live observation baseline: commit 81400044870e276ac80af2b7e141ec135
 Verified A06 queue: commit 04e6379102a7f17ae09f34706abcd3e845969d91, run 53210135836, job 164776845301, 27 passed, 3 skipped. Next single-task worker, cooperative 10-minute timeout, transactional terminal state/result, read-only dispatch. Lease fencing, crash recovery, retries, continuous worker and budget pending.
 
 Verified A06 worker: commit 39e4af6ad1ab4062ef47e3a21f500ea6ec191472, run 53212655866, job 164784886982, 28 passed, 3 skipped. Next claim timestamp fencing and abandoned-task failure marking after 15 minutes; no automatic replay. Recovery result evidence, periodic invocation, retry policy and side-effect fencing pending.
+
+Verified A06 recovery: commit f85582744c01d18fc36f7b7659d667035f259957, run 53215219680, job 164792980537, 29 passed, 3 skipped. Next explicit retry for terminal failed read-only tasks with recorded results, two retries maximum, 60/120-second cooldown, preserved parent evidence. Automatic retry scheduling and transient error classification remain pending.
