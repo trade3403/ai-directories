@@ -1,0 +1,30 @@
+name: Go supplemental form audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/go-backlink-manager]
+    paths: ['.github/workflows/go-pending-forms.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 && unshare -Ur true
+      - run: go mod tidy
+      - run: RUN_PENDING_FORMS=1 go test -timeout 22m -count=1 -v -run '^TestPendingFormsLive$' .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supplemental-forms
+          path: manager/pending-forms.csv
+          if-no-files-found: error
