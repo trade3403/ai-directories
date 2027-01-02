@@ -25,4 +25,4 @@ jobs:
           google-chrome --version
           timeout 60s google-chrome --headless --disable-gpu --dump-dom about:blank
       - run: go mod tidy
-      - run: RUN_BROWSER_TEST=1 go test -count=1 -v -run '^TestSubmission(BrowserIsolation|FixtureFill)$' .
+      - run: RUN_BROWSER_TEST=1 go test -count=1 -v -run '^TestSubmission(BrowserIsolation|FixtureFill|BrowserEndToEnd)$' .
