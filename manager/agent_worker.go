@@ -9,11 +9,11 @@ func executeAgentTask(ctx context.Context,db *sql.DB,t AgentTask)(any,error){
  default:return nil,fmt.Errorf("unsupported task")
  }
 }
-func runAgentOnce(ctx context.Context,db *sql.DB,execute AgentExecutor)(AgentTask,error){
+func runAgentOnce(ctx context.Context,db *sql.DB,execute AgentExecutor,sites ...int64)(AgentTask,error){
  var t AgentTask
  if e:=initAgentTasks(ctx,db);e!=nil{return t,e}
  _,e:=db.ExecContext(ctx,"CREATE TABLE IF NOT EXISTS agent_task_results(task_id INTEGER PRIMARY KEY REFERENCES agent_tasks(id),result_json TEXT NOT NULL,error TEXT NOT NULL,finished_at INTEGER NOT NULL)");if e!=nil{return t,e}
- t,e=claimAgentTask(ctx,db);if e!=nil{return t,e}
+ t,e=claimAgentTask(ctx,db,sites...);if e!=nil{return t,e}
  work,cancel:=context.WithTimeout(ctx,10*time.Minute);defer cancel()
  v,err:=execute(work,db,t)
  if err==nil{err=work.Err()}
