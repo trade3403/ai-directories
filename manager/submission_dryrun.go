@@ -16,6 +16,7 @@ func runSubmissionDryRun(ctx context.Context,db *sql.DB,id int64,enabled bool,fi
  // Persist counts only, never field values or credentials.
  evidence,_:=json.Marshal(struct{Mapped,Filled int;Outcome string}{result.Mapped,result.Filled,state})
  finish,cancel:=context.WithTimeout(context.WithoutCancel(ctx),5*time.Second);defer cancel()
+ if len(result.Screenshot)>0{if save:=saveSubmissionScreenshot(finish,db,id,result.Screenshot);save!=nil{state="dry_run_failed";e=save;evidence,_=json.Marshal(struct{Mapped,Filled int;Outcome string}{result.Mapped,result.Filled,state})}}
  if save:=recordSubmissionDryRun(finish,db,id,state,string(evidence),time.Now());save!=nil{return result,fmt.Errorf("dry-run outcome persistence failed: %w",save)}
  return result,e
 }
