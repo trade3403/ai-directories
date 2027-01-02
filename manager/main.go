@@ -2,6 +2,7 @@ package main
 
 import (
  "database/sql"
+ "fmt"
  "encoding/json"
  "log"
  "net/http"
@@ -34,6 +35,7 @@ func handler(db *sql.DB) http.Handler {
  return mux
 }
 func main(){
+ if len(os.Args)>1 && os.Args[1]=="import-md" {if len(os.Args)!=5{log.Fatal("usage: import-md DB FILE SOURCE")};db,e:=openDB(os.Args[2]);if e!=nil{log.Fatal(e)};defer db.Close();f,e:=os.Open(os.Args[3]);if e!=nil{log.Fatal(e)};defer f.Close();s,e:=importMarkdownDirectories(db,f,os.Args[4]);if e!=nil{log.Fatal(e)};fmt.Printf("%+v\n",s);return}
  if len(os.Args)>1 && os.Args[1]=="agent" {if err:=runAgentCLI(os.Args[2:]);err!=nil{log.Fatal(err)};return}
  if len(os.Args)>1 && os.Args[1]=="backlinks" {if err:=runBacklinks(os.Args[2:]);err!=nil{log.Fatal(err)};return}
  if len(os.Args)>1 && os.Args[1]=="sites" {if err:=runSites(os.Args[2:]);err!=nil{log.Fatal(err)};return}
