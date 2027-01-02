@@ -21,4 +21,4 @@ jobs:
           cache: false
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 && unshare -Ur true
       - run: go mod tidy
-      - run: RUN_BROWSER_TEST=1 go test -count=1 -v -run '^TestSubmissionBrowserIsolation$' .
+      - run: RUN_BROWSER_TEST=1 go test -count=1 -v -run '^TestSubmission(BrowserIsolation|FixtureFill)$' .
