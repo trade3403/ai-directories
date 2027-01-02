@@ -1,0 +1,24 @@
+name: Go A08 browser isolation
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/go-backlink-manager]
+    paths: ['.github/workflows/go-submission-browser.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 && unshare -Ur true
+      - run: go mod tidy
+      - run: RUN_BROWSER_TEST=1 go test -count=1 -v -run '^TestSubmissionBrowserIsolation$' .
