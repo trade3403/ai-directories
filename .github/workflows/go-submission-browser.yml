@@ -25,7 +25,7 @@ jobs:
           google-chrome --version
           timeout 60s google-chrome --headless --disable-gpu --dump-dom about:blank
       - run: go mod tidy
-      - run: SUBMISSION_SCREENSHOT_PATH=submission-fixture.png RUN_BROWSER_TEST=1 go test -count=1 -v -run '^TestSubmission(BrowserIsolation|FixtureFill|BrowserEndToEnd)$' .
+      - run: SUBMISSION_SCREENSHOT_PATH=submission-fixture.png RUN_BROWSER_TEST=1 go test -count=1 -v -run '^TestSubmission(BrowserIsolation|FixtureFill|BrowserEndToEnd|StorageIsolation)$' .
       - uses: actions/upload-artifact@v4
         with:
           name: submission-fixture-evidence
